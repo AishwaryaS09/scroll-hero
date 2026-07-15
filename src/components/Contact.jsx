@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-const contactLinks = [
+const links = [
   {
     label: "GitHub",
     href: "https://github.com/AishwaryaS09",
@@ -26,90 +26,66 @@ const contactLinks = [
     href: "mailto:aishwaryasangam09@gmail.com",
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
       </svg>
     ),
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.4, ease: "easeOut" },
-  },
-};
-
 export default function Contact() {
   return (
-    <section id="contact" className="relative py-24 bg-white dark:bg-zinc-950">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section id="contact" className="relative py-24 md:py-32">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
-          className="mb-12"
         >
-          <p className="text-sm font-medium text-cyan-600 dark:text-cyan-400 tracking-widest uppercase mb-2">
+          <p className="text-xs font-semibold text-cyan-400 tracking-[0.2em] uppercase mb-4">
             Get In Touch
           </p>
-          <h2 className="text-4xl sm:text-5xl font-bold text-zinc-800 dark:text-white mb-4">
-            Let&apos;s Connect
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-zinc-100 mb-4">
+            Let&apos;s Work Together
           </h2>
-          <p className="text-zinc-500 dark:text-zinc-400 max-w-xl mx-auto">
-            Have an opportunity or an idea in mind? Let&apos;s connect.
+          <p className="text-zinc-400 max-w-lg mx-auto mb-12">
+            Have an opportunity, project idea, or just want to connect? I am always
+            open to interesting conversations and new challenges.
           </p>
-        </motion.div>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-12"
-        >
-          {contactLinks.map((link) => (
-            <motion.a
-              key={link.label}
-              variants={itemVariants}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-6 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium text-sm hover:border-cyan-300 dark:hover:border-cyan-700 hover:text-cyan-600 dark:hover:text-cyan-400 hover:shadow-sm transition-all duration-300 active:scale-[0.97] focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 dark:focus:ring-offset-zinc-900"
-              aria-label={link.label}
-            >
-              {link.icon}
-              {link.label}
-            </motion.a>
-          ))}
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="p-8 sm:p-10 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] hover:border-zinc-700 transition-all duration-300"
         >
-          <svg className="w-5 h-5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          <a
-            href="mailto:aishwaryasangam09@gmail.com"
-            className="text-base font-semibold text-cyan-600 dark:text-cyan-400 hover:underline"
-          >
-            aishwaryasangam09@gmail.com
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+            {links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm font-medium hover:bg-zinc-700/50 hover:border-zinc-600 hover:text-cyan-400 transition-all duration-300 active:scale-[0.97] focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                aria-label={link.label}
+              >
+                {link.icon}
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          <div className="pt-6 border-t border-zinc-800">
+            <p className="text-xs text-zinc-500 mb-2">Or send me an email</p>
+            <a
+              href="mailto:aishwaryasangam09@gmail.com"
+              className="text-base font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
+            >
+              aishwaryasangam09@gmail.com
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>

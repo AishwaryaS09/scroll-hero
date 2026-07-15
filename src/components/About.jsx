@@ -2,50 +2,47 @@
 
 import { motion } from "framer-motion";
 
-const highlights = [
-  { label: "Computer Science Undergrad", icon: "🎓" },
-  { label: "Full-Stack Developer", icon: "⚡" },
-  { label: "Tech Lead at GFG x Microsoft Club", icon: "👥" },
-  { label: "Building Scalable Web Apps", icon: "🚀" },
-];
-
 export default function About() {
   return (
-    <section id="about" className="relative py-24 bg-white dark:bg-zinc-950">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <p className="text-sm font-medium text-cyan-600 dark:text-cyan-400 tracking-widest uppercase mb-2">
-            About Me
-          </p>
-          <h2 className="text-4xl sm:text-5xl font-bold text-zinc-800 dark:text-white mb-4">
-            Passionate About Building Digital Solutions
-          </h2>
-          <p className="text-zinc-500 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed">
-            I am a Computer Science undergraduate with a strong foundation in full-stack
-            development. I enjoy building responsive, scalable web applications that solve
-            real-world problems. My interests span across frontend and backend engineering,
-            cloud computing, and AI-powered systems. I am actively seeking software
-            engineering internship opportunities where I can contribute, learn, and grow.
-          </p>
-        </div>
+    <section id="about" className="relative py-24 md:py-32">
+      <div className="absolute inset-0 bg-grid-subtle opacity-50 pointer-events-none" />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="text-center mb-16">
+            <p className="text-xs font-semibold text-cyan-400 tracking-[0.2em] uppercase mb-4">
+              About Me
+            </p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-zinc-100 mb-6">
+              Building software that makes a difference
+            </h2>
+          </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {highlights.map((item, i) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-30px" }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="p-5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-cyan-200 dark:hover:border-cyan-800 transition-all duration-300 hover:-translate-y-1"
-            >
-              <div className="text-2xl mb-2">{item.icon}</div>
-              <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
-                {item.label}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+          <div className="space-y-5 text-zinc-400 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg">
+              I am a Computer Science undergraduate at Osmania University with a deep passion for
+              full-stack development. My expertise spans the modern web ecosystem — from crafting
+              responsive React and Next.js frontends to designing secure Node.js and Express backends
+              backed by relational and document databases.
+            </p>
+            <p className="text-base sm:text-lg">
+              I am particularly drawn to education technology and AI-powered applications, where I can
+              combine my technical skills with meaningful impact. My projects reflect this interest —
+              building platforms that streamline learning, improve engagement, and solve real problems
+              for students and educators.
+            </p>
+            <p className="text-base sm:text-lg">
+              Currently, I am deepening my knowledge of cloud infrastructure, system design, and
+              machine learning. I am actively seeking software engineering internship opportunities
+              where I can contribute to production systems, collaborate with experienced engineers,
+              and continue growing as a developer.
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

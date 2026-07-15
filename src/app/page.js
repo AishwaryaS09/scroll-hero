@@ -13,7 +13,8 @@ const Achievements = dynamic(() => import("@/components/Achievements"), { ssr: f
 const Skills = dynamic(() => import("@/components/Skills"), { ssr: false });
 const BeyondDev = dynamic(() => import("@/components/BeyondDev"), { ssr: false });
 const Projects = dynamic(() => import("@/components/Projects"), { ssr: false });
-const Experience = dynamic(() => import("@/components/Leadership"), { ssr: false });
+const Education = dynamic(() => import("@/components/Education"), { ssr: false });
+const Experience = dynamic(() => import("@/components/Experience"), { ssr: false });
 const Contact = dynamic(() => import("@/components/Contact"), { ssr: false });
 const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
 
@@ -21,9 +22,7 @@ export default function Home() {
   useEffect(() => {
     if (window.location.hash) {
       const el = document.querySelector(window.location.hash);
-      if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 100);
-      }
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 100);
     }
   }, []);
 
@@ -40,6 +39,7 @@ export default function Home() {
           <Skills />
           <BeyondDev />
           <Projects />
+          <Education />
           <Experience />
           <Contact />
         </main>
