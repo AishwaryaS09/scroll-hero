@@ -12,21 +12,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Aishwarya Sangam | ScrollHero – Interactive Developer Journey",
+  title: "Aishwarya Sangam | Full-Stack Developer",
   description:
-    "Interactive developer portfolio showcasing Aishwarya Sangam's journey as a Computer Science undergraduate. Full stack developer, React enthusiast, and tech community leader.",
+    "Portfolio of Aishwarya Sangam, a Full-Stack Developer building responsive web applications with React, Next.js, Node.js, databases, and modern development tools.",
   keywords: [
-    "developer portfolio",
-    "react developer",
-    "full stack developer",
-    "computer science",
     "aishwarya sangam",
-    "scrollhero",
+    "full stack developer",
+    "react developer",
+    "next.js developer",
+    "web developer",
+    "software engineer",
+    "portfolio",
+    "computer science",
   ],
   openGraph: {
-    title: "Aishwarya Sangam | ScrollHero – Interactive Developer Journey",
+    title: "Aishwarya Sangam | Full-Stack Developer",
     description:
-      "Interactive developer portfolio showcasing Aishwarya Sangam's journey as a Computer Science undergraduate.",
+      "Portfolio of Aishwarya Sangam, a Full-Stack Developer building responsive web applications with React, Next.js, Node.js, databases, and modern development tools.",
     type: "website",
   },
 };

@@ -104,50 +104,62 @@ export const achievements = [
   },
 ];
 
-export const skills = [
-  {
-    category: "Programming",
-    items: [
-      { name: "C++", level: 90 },
-      { name: "Java", level: 85 },
-      { name: "Python", level: 80 },
-    ],
-  },
+export const skillCategories = [
   {
     category: "Frontend",
     items: [
-      { name: "HTML", level: 95 },
-      { name: "CSS", level: 90 },
-      { name: "Tailwind", level: 90 },
-      { name: "JavaScript", level: 88 },
-      { name: "React", level: 85 },
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Responsive Design",
     ],
   },
   {
     category: "Backend",
     items: [
-      { name: "Node.js", level: 85 },
-      { name: "Express.js", level: 82 },
-      { name: "REST APIs", level: 85 },
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "JWT Authentication",
+      "Role-Based Access Control",
     ],
   },
   {
     category: "Databases",
+    items: ["MongoDB", "PostgreSQL", "MySQL", "Supabase"],
+  },
+  {
+    category: "Tools & Deployment",
+    items: ["Git", "GitHub", "Postman", "Swagger", "Vercel", "Render", "Docker (Basics)"],
+  },
+  {
+    category: "Programming",
+    items: ["JavaScript", "TypeScript", "C++", "Python", "Java (Basics)"],
+  },
+  {
+    category: "Fundamentals",
     items: [
-      { name: "PostgreSQL", level: 80 },
-      { name: "MySQL", level: 78 },
-      { name: "Oracle", level: 70 },
-      { name: "MongoDB", level: 75 },
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+      "System Design (Basics)",
     ],
   },
   {
-    category: "Cloud & DevOps",
+    category: "AI & Machine Learning",
     items: [
-      { name: "AWS", level: 70 },
-      { name: "Docker", level: 65 },
-      { name: "CI/CD", level: 72 },
-      { name: "Vercel", level: 85 },
-      { name: "Render", level: 80 },
+      "Vision-Language Models",
+      "PyTorch (Basics)",
+      "TensorFlow / Keras (Basics)",
+      "CNNs",
+      "Embeddings & Vector Search",
     ],
   },
 ];
@@ -156,57 +168,69 @@ export const projects = [
   {
     id: 1,
     title: "EDUTrack",
-    subtitle: "Smart Attendance Management System",
+    subtitle: "Smart Attendance & Student Engagement Platform",
     description:
-      "A comprehensive attendance management system with authentication, role-based access, REST APIs, and analytics dashboard. Built for educational institutions to streamline attendance tracking.",
-    tech: ["React", "Node", "Express", "PostgreSQL"],
-    highlights: ["Authentication", "Role Based Access", "REST APIs", "Analytics Dashboard"],
-    liveUrl: "#",
-    githubUrl: "#",
+      "A role-based education management platform with QR-based attendance, geolocation verification, timetable management, academic insights, and gamification features.",
+    tech: ["Next.js", "React", "TypeScript", "Node.js", "Express.js", "MongoDB", "JWT", "Tailwind CSS"],
+    liveUrl: "https://edutrack-ten-inky.vercel.app/login",
+    githubUrl: "https://github.com/AishwaryaS09/EDUTrack",
     gradient: "from-blue-600 to-cyan-500",
   },
   {
     id: 2,
-    title: "Tile Merge 2048",
-    subtitle: "Classic Puzzle Game",
+    title: "LearnLab",
+    subtitle: "Modern Learning Dashboard",
     description:
-      "A fully functional 2048 game built with vanilla JavaScript. Features dynamic grid logic, state management, smooth animations, and responsive design for all screen sizes.",
-    tech: ["HTML", "CSS", "JavaScript", "Node"],
-    highlights: ["Dynamic Grid Logic", "State Management", "Animations"],
-    liveUrl: "https://tile-merge-2048-game.onrender.com/",
-    githubUrl: "https://github.com/AishwaryaS09/MINI_PROJECT",
-    gradient: "from-purple-600 to-pink-500",
-  },
-  {
-    id: 3,
-    title: "Echo Tunes",
-    subtitle: "Music Streaming Platform",
-    description:
-      "A music streaming platform with playlist management, user authentication, and RESTful APIs. Users can discover, create, and share music playlists seamlessly.",
-    tech: ["React", "Node", "Express", "MySQL"],
-    highlights: ["Music Streaming", "Playlist Management", "Authentication", "REST APIs"],
-    liveUrl: "#",
-    githubUrl: "#",
+      "A modern education dashboard with structured course progress tracking, messages, performance analytics, and server-side rendered content with smooth interactions.",
+    tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Supabase", "Framer Motion"],
+    liveUrl: "https://learning-dashboard-10.vercel.app/",
+    githubUrl: "https://github.com/AishwaryaS09/LearnLab",
     gradient: "from-emerald-500 to-teal-600",
   },
   {
-    id: 4,
+    id: 3,
     title: "CodeAtlas",
-    subtitle: "Software Service Registry Platform",
+    subtitle: "Service Registry & Dependency Management Platform",
     description:
-      "A full-stack Software Service Registry platform that helps development teams manage software services, APIs, dependencies, ownership, documentation, and version history in a centralized system. Features JWT authentication and role-based access control.",
-    tech: ["React", "Node.js", "Express.js", "MySQL", "Swagger", "JWT", "RBAC"],
-    highlights: [
-      "JWT Authentication",
-      "Role Based Access",
-      "Service Lifecycle",
-      "API Tracking",
-      "Dependency Mapping",
-      "Version History",
-    ],
-    liveUrl: "https://learning-dashboard-10.vercel.app/",
+      "A full-stack service registry platform for organizing software services, tracking dependencies, managing versions, and improving visibility across application ecosystems.",
+    tech: ["React", "JavaScript", "Node.js", "Express.js", "MySQL", "JWT", "Swagger", "RBAC"],
+    liveUrl: null,
     githubUrl: "https://github.com/AishwaryaS09/CodeAtlas",
     gradient: "from-rose-600 to-orange-500",
+  },
+  {
+    id: 4,
+    title: "ReserveEase",
+    subtitle: "Restaurant Reservation Management System",
+    description:
+      "A full-stack restaurant booking platform with secure authentication, role-based access, table-capacity validation, booking conflict prevention, and responsive dashboards.",
+    tech: ["React", "Vite", "JavaScript", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT"],
+    liveUrl: "https://restaurant-reservation-system-inky.vercel.app/",
+    githubUrl: "https://github.com/AishwaryaS09/restaurant-reservation-system",
+    gradient: "from-purple-600 to-pink-500",
+  },
+  {
+    id: 5,
+    title: "TileMerge 2048",
+    subtitle: "Interactive 2048 Puzzle Game",
+    description:
+      "A responsive browser-based 2048 puzzle game with keyboard tile movement, merging logic, score tracking, game-state handling, and smooth visual feedback.",
+    tech: ["HTML", "CSS", "JavaScript", "DOM Manipulation", "Game Logic"],
+    liveUrl: "https://tile-merge-2048-game.onrender.com/",
+    githubUrl: "https://github.com/AishwaryaS09/TileMerge-2048",
+    gradient: "from-amber-500 to-red-500",
+  },
+  {
+    id: 6,
+    title: "Autonomous Cross-Modal Fashion Retrieval",
+    subtitle: "AI-Powered Fashion Search System",
+    description:
+      "An AI-powered fashion search system that retrieves visually and semantically similar products using text, image, or sketch queries with vision-language embeddings and vector search.",
+    tech: ["Python", "FastAPI", "FashionCLIP", "PyTorch", "FAISS", "OpenCV", "Hugging Face"],
+    liveUrl: null,
+    githubUrl: null,
+    gradient: "from-violet-600 to-fuchsia-500",
+    status: "Ongoing",
   },
 ];
 
@@ -221,5 +245,14 @@ export const leadershipItems = [
       "Mentored junior students in full stack development",
       "Organized technical events and coding competitions",
     ],
+  },
+];
+
+export const educationItems = [
+  {
+    degree: "Bachelor of Technology in Computer Science",
+    school: "SR University",
+    period: "2023 - 2027",
+    details: ["9.0 GPA", "Full Stack Development focus", "Data Structures & Algorithms"],
   },
 ];

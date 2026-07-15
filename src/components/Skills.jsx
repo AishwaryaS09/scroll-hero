@@ -4,55 +4,39 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { skills } from "@/data/timeline";
+import { skillCategories } from "@/data/timeline";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function SkillCard({ name, level, index }) {
+function SkillBadge({ name, index }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="group relative p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-cyan-300 dark:hover:border-cyan-700 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 hover:-translate-y-1"
+    <motion.span
+      initial={{ opacity: 0, scale: 0.85 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: "-30px" }}
+      transition={{ duration: 0.25, delay: index * 0.03 }}
+      className="inline-flex px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 hover:border-cyan-300 dark:hover:border-cyan-700 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all duration-200 hover:-translate-y-0.5 cursor-default"
     >
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-          {name}
-        </span>
-        <span className="text-xs font-mono text-zinc-400">{level}%</span>
-      </div>
-      <div className="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          whileInView={{ width: `${level}%` }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: index * 0.05, ease: "easeOut" }}
-          className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-purple-500"
-        />
-      </div>
-    </motion.div>
+      {name}
+    </motion.span>
   );
 }
 
-function SkillCategory({ category, items, index }) {
+function SkillCategoryCard({ category, items, index }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.4, delay: index * 0.08 }}
+      className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300"
     >
-      <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center text-white text-lg font-bold">
-          {category.charAt(0)}
-        </div>
-        <h3 className="text-lg font-bold text-zinc-800 dark:text-white">{category}</h3>
-      </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-        {items.map((skill, i) => (
-          <SkillCard key={skill.name} {...skill} index={i} />
+      <h3 className="text-base font-bold text-zinc-800 dark:text-white mb-3">
+        {category}
+      </h3>
+      <div className="flex flex-wrap gap-1.5">
+        {items.map((name, i) => (
+          <SkillBadge key={name} name={name} index={i} />
         ))}
       </div>
     </motion.div>
@@ -93,16 +77,16 @@ export default function Skills() {
             Expertise
           </p>
           <h2 className="text-4xl sm:text-5xl font-bold text-zinc-800 dark:text-white mb-4">
-            Skills Ecosystem
+            Skills & Technologies
           </h2>
           <p className="text-zinc-500 dark:text-zinc-400 max-w-2xl mx-auto">
-            Technologies and tools I work with to build modern web applications
+            Technologies and tools I work with to build modern applications
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skills.map((category, i) => (
-            <SkillCategory key={category.category} {...category} index={i} />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {skillCategories.map((cat, i) => (
+            <SkillCategoryCard key={cat.category} {...cat} index={i} />
           ))}
         </div>
       </div>
